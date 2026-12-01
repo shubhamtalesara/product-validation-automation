@@ -5,6 +5,10 @@
 > setup for as many competitors as you want, no CLI/terminal required.
 > Everything below this point documents the full advanced pipeline (Meta
 > publishing, approval workflow, database).
+>
+> **Picking up maintenance of this repo?** See
+> **[HANDOVER.md](./HANDOVER.md)** first — scope, architecture, every
+> current business rule/filter, and the gotchas found in production.
 
 Automates the full competitor-ad research -> validation -> Meta publishing
 pipeline end to end, without n8n/Zapier/Make or any other automation
