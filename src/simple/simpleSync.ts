@@ -27,6 +27,16 @@ const DATA_JSON_PATH = resolve(projectRoot, "docs/data.json");
 /** Hard floor: an ad must have actually started running in 2026 or later to ever be considered - older creative is excluded outright, no fallback. */
 const MIN_CREATED_DATE = "2026-01-01";
 
+/** Width of the "recent" bucket's rolling window - ads that started running within this many months of "now" (computed fresh at each run). */
+const RECENT_BUCKET_MONTHS = 2;
+
+/** "Now minus RECENT_BUCKET_MONTHS", as a YYYY-MM-DD string, for the recent-high-impression bucket's rolling cutoff. */
+function recentBucketCutoff(now: Date = new Date()): string {
+  const cutoff = new Date(now);
+  cutoff.setMonth(cutoff.getMonth() - RECENT_BUCKET_MONTHS);
+  return cutoff.toISOString().slice(0, 10);
+}
+
 function metaReach(summary: TrendtrackAdSummary): number | null {
   return summary.metrics?.reach ?? null;
 }
@@ -34,6 +44,15 @@ function metaReach(summary: TrendtrackAdSummary): number | null {
 /** TikTok has no "reach" metric - views is its closest equivalent for sorting/ranking purposes. */
 function tiktokReach(item: TiktokLibraryItem): number | null {
   return item.metrics?.views ?? null;
+}
+
+/** TrendTrack's own ad-performance rank for this advertiser/page - lower is better. Available on both the list summary and detail responses. */
+function metaRank(summary: TrendtrackAdSummary): number | null {
+  return summary.rank?.currentRank ?? summary.rank?.positionInPage ?? null;
+}
+
+function tiktokRank(item: TiktokLibraryItem): number | null {
+  return item.metrics?.rank ?? null;
 }
 
 interface CompetitorResult {
@@ -51,7 +70,7 @@ interface CompetitorResult {
  * src/trendtrack/types.ts) with no shared object shape beyond `daysRunning`,
  * so the raw source object is kept as-is rather than forced into one shape.
  */
-type CompetitorCandidate = DedupCandidate & { createdDate: string } & (
+type CompetitorCandidate = DedupCandidate & { createdDate: string; rank: number | null } & (
     | { platform: "Meta"; ad: TrendtrackAdSummary }
     | { platform: "TikTok"; item: TiktokLibraryItem }
   );
@@ -80,7 +99,7 @@ async function gatherMetaCandidates(
       const summaries: TrendtrackAdSummary[] = [];
       for await (const ad of trendtrack.paginateAdvertiserAds(
         advertiserId,
-        { status: "active", sortBy: "longestRunning", order: "desc" },
+        { status: "active", sortBy: "reach", order: "desc" },
         poolSize,
       )) {
         summaries.push(ad);
@@ -123,6 +142,7 @@ async function gatherMetaCandidates(
           collationId: s.collationId ?? null,
           advertiserId,
           reach: metaReach(s),
+          rank: metaRank(s),
           daysRunning: s.daysRunning ?? null,
           createdDate,
           ad: s,
@@ -159,7 +179,7 @@ async function gatherTiktokCandidates(
       const items: TiktokLibraryItem[] = [];
       for await (const item of trendtrack.paginateShopTiktokLibrary(
         shopId,
-        { status: "active", type: "ad", sortBy: "daysRunning", order: "desc" },
+        { status: "active", type: "ad", sortBy: "views", order: "desc" },
         poolSize,
       )) {
         items.push(item);
@@ -196,6 +216,7 @@ async function gatherTiktokCandidates(
           collationId: null,
           advertiserId: shopId,
           reach: tiktokReach(item),
+          rank: tiktokRank(item),
           daysRunning: item.daysRunning ?? null,
           createdDate,
           item,
@@ -224,7 +245,7 @@ async function gatherCandidateGroups(
   trendtrack: TrendtrackClient,
   competitor: SimpleCompetitor,
 ): Promise<CandidateGathering> {
-  const poolSize = Math.max(env.SIMPLE_TOTAL_AD_COUNT * 3, 50);
+  const poolSize = Math.max((env.SIMPLE_RANK_AD_COUNT + env.SIMPLE_RECENT_AD_COUNT) * 3, 50);
 
   // One resolution call covers both platforms - Meta's advertiserIds and
   // TikTok's shopIds both come off the same /v1/lookup, so a slow lookup
@@ -486,7 +507,7 @@ async function writeToSheet(results: CompetitorResult[]): Promise<void> {
 
   const rows: (string | number)[][] = [[...SIMPLE_SHEET_COLUMNS]];
   for (const result of results) {
-    for (const ad of result.ads.sort((a, b) => (b.daysRunning ?? -1) - (a.daysRunning ?? -1))) {
+    for (const ad of result.ads.sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity))) {
       rows.push(simpleRowToSheetValues(ad));
     }
   }
@@ -505,7 +526,7 @@ async function writeDataJson(results: CompetitorResult[]): Promise<void> {
       name: r.name,
       landingPage: r.landingPage,
       error: r.error,
-      ads: r.ads.sort((a, b) => (b.daysRunning ?? -1) - (a.daysRunning ?? -1)),
+      ads: r.ads.sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity)),
     })),
   };
   await mkdir(dirname(DATA_JSON_PATH), { recursive: true });
@@ -514,11 +535,18 @@ async function writeDataJson(results: CompetitorResult[]): Promise<void> {
 }
 
 /**
- * Selects the SIMPLE_TOTAL_AD_COUNT ads (across every competitor combined)
- * that have been running the longest - a single flat global ranking by
- * days running, no reach/views requirement and no per-competitor
- * weighting. A competitor with more long-running ads naturally earns more
- * of the slots; there's no guaranteed minimum per competitor.
+ * Selects (SIMPLE_RANK_AD_COUNT + SIMPLE_RECENT_AD_COUNT) ads total as two
+ * disjoint buckets, both flat global rankings across every competitor
+ * combined (no per-competitor weighting, no guaranteed minimum per
+ * competitor):
+ *  - SIMPLE_RANK_AD_COUNT picked by TrendTrack's own ad rank (ascending -
+ *    rank 1 is their best), any date.
+ *  - SIMPLE_RECENT_AD_COUNT more, picked purely by reach/views, from
+ *    whatever's left that started running within the last
+ *    RECENT_BUCKET_MONTHS months (a rolling window, not a fixed date) - if
+ *    that pool comes up short, the shortfall is backfilled with the
+ *    next-best-reach remaining ads (any date) so the total still reaches
+ *    the full count whenever enough inventory exists.
  */
 export async function runSimpleSync(): Promise<CompetitorResult[]> {
   logger.info("Starting simple competitor ad sync", { fetchTiktok: env.SIMPLE_FETCH_TIKTOK });
@@ -532,20 +560,48 @@ export async function runSimpleSync(): Promise<CompetitorResult[]> {
     competitors.map((competitor) => gatherCandidateGroups(trendtrack, competitor)),
   );
 
-  // Flat global ranking by days running (nulls/missing sort last), across
-  // every competitor's candidates combined - take the top SIMPLE_TOTAL_AD_COUNT.
   const allEntries = gatherings.flatMap((gathering) =>
     gathering.groups.map((group) => ({ gathering, group })),
   );
-  const selected = [...allEntries]
-    .sort((a, b) => (b.group.representative.daysRunning ?? -1) - (a.group.representative.daysRunning ?? -1))
-    .slice(0, env.SIMPLE_TOTAL_AD_COUNT);
 
-  if (selected.length < env.SIMPLE_TOTAL_AD_COUNT) {
+  // Bucket A: SIMPLE_RANK_AD_COUNT ads picked by TrendTrack's own ad rank,
+  // ascending (lower is better), any date. Missing rank sorts last.
+  const rankBucket = [...allEntries]
+    .sort((a, b) => (a.group.representative.rank ?? Infinity) - (b.group.representative.rank ?? Infinity))
+    .slice(0, env.SIMPLE_RANK_AD_COUNT);
+  const usedIds = new Set(rankBucket.map((e) => e.group.representative.id));
+
+  // Bucket B: SIMPLE_RECENT_AD_COUNT more, picked purely by reach (no
+  // per-competitor weighting) from whatever's left that started running
+  // within the last RECENT_BUCKET_MONTHS months. Shortfall is backfilled
+  // from the remaining pool by reach (any date) so the total still reaches
+  // the full count whenever enough inventory exists.
+  const recentCutoff = recentBucketCutoff();
+  const recentBucket = allEntries
+    .filter((e) => !usedIds.has(e.group.representative.id) && e.group.representative.createdDate >= recentCutoff)
+    .sort((a, b) => (b.group.representative.reach ?? 0) - (a.group.representative.reach ?? 0))
+    .slice(0, env.SIMPLE_RECENT_AD_COUNT);
+  for (const e of recentBucket) usedIds.add(e.group.representative.id);
+
+  if (recentBucket.length < env.SIMPLE_RECENT_AD_COUNT) {
     logger.warn(
-      `Could only find ${selected.length} of the requested ${env.SIMPLE_TOTAL_AD_COUNT} ads across all competitors combined`,
+      `Could not fill the ${env.SIMPLE_RECENT_AD_COUNT}-ad recency bucket - only found ${recentBucket.length} eligible ad(s) created on/after ${recentCutoff} that weren't already in the rank bucket`,
     );
   }
+
+  const backfillNeeded = env.SIMPLE_RECENT_AD_COUNT - recentBucket.length;
+  const backfillBucket =
+    backfillNeeded > 0
+      ? allEntries
+          .filter((e) => !usedIds.has(e.group.representative.id))
+          .sort((a, b) => (b.group.representative.reach ?? 0) - (a.group.representative.reach ?? 0))
+          .slice(0, backfillNeeded)
+      : [];
+  if (backfillBucket.length > 0) {
+    logger.info(`Backfilled ${backfillBucket.length} additional high-reach ad(s) to make up the recency-bucket shortfall`);
+  }
+
+  const selected = [...rankBucket, ...recentBucket, ...backfillBucket];
 
   const resultsByCompetitor = new Map<string, CompetitorResult>(
     gatherings.map((g) => [
@@ -567,10 +623,11 @@ export async function runSimpleSync(): Promise<CompetitorResult[]> {
 
   const results = [...resultsByCompetitor.values()];
 
+
   // Club the selected ads into ready-to-launch ad sets (max 5 ads, never
   // mixing video with static or Meta with TikTok within one set) before
   // writing anything out.
-  const allSelectedAds = results.flatMap((r) => r.ads).sort((a, b) => (b.daysRunning ?? -1) - (a.daysRunning ?? -1));
+  const allSelectedAds = results.flatMap((r) => r.ads).sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity));
   for (const adSetGroup of clubIntoAdSets(allSelectedAds)) {
     for (const ad of adSetGroup.ads) ad.adSet = adSetGroup.label;
   }

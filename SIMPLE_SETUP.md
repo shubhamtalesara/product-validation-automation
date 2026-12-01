@@ -1,17 +1,19 @@
 # Quick Setup (no coding required)
 
-This gets you: your Google Sheet auto-filled with the longest-running ads
-across all of your competitors, plus a live web dashboard — updated
-automatically every day, or on demand with one click. Everything below is
-clicking buttons in websites you already use (Google, GitHub) — no
-terminal, no code.
+This gets you: your Google Sheet auto-filled with the best ads across all
+of your competitors, plus a live web dashboard — updated automatically
+every day, or on demand with one click. Everything below is clicking
+buttons in websites you already use (Google, GitHub) — no terminal, no
+code.
 
 You list as many competitors as you want (2, 10, 30 - no limit). The
-system picks `SIMPLE_TOTAL_AD_COUNT` ads (default 20) across all of them
-combined - a single flat ranking by days running, no impressions/views
-requirement and no per-competitor weighting, so a competitor running more
-long-lived ads naturally earns more of the slots (see "How the final 20
-are chosen" below).
+system fills two buckets: `SIMPLE_RANK_AD_COUNT` slots (default 21) picked
+by TrendTrack's own ad-performance rank (their own "best ads" ranking for
+each advertiser), plus `SIMPLE_RECENT_AD_COUNT` more slots (default 9)
+picked purely by impressions/views among ads that started running in the
+last 2 months — both are flat rankings across all of your competitors
+combined, no per-competitor weighting (see "How the final 30 are chosen"
+below).
 
 Total time: about 10 minutes, once.
 
@@ -136,8 +138,8 @@ sidebar) → **Run workflow** button → **Run workflow**. Wait about a minute,
 then:
 
 - Refresh your **Google Sheet** — a new tab called "Competitor Ads" will
-  have the longest-running ads across all of your competitors (20, or
-  however many you've set).
+  have the best ads across all of your competitors (30, or however many
+  you've set).
 - Refresh your **dashboard URL** from step 5 — you'll see the same ads as
   visual cards (thumbnail, headline, copy, impressions, days running, link
   to their landing page).
@@ -250,14 +252,23 @@ tell which platform an ad came from. If you only want Meta ads, set
 
 ## How the final ads are chosen
 
-The sheet is filled by a single flat ranking across every competitor
-combined: the `SIMPLE_TOTAL_AD_COUNT` ads (default 20) that have been
-running the longest, by days running, with no impressions/views
-requirement at all and no per-competitor weighting — a competitor with
-more long-lived ads naturally earns more of the slots, and there's no
-guaranteed minimum per competitor. If fewer than `SIMPLE_TOTAL_AD_COUNT`
-eligible ads exist across everyone combined, the sheet simply has fewer
-rows - a warning is logged when that happens.
+The sheet is filled by two separate, non-overlapping buckets, both flat
+rankings across every competitor combined (no per-competitor weighting):
+
+**Bucket 1 - `SIMPLE_RANK_AD_COUNT` ads (default 21), any date.** Picked
+by TrendTrack's own ad rank — their own "best ads" ranking for each
+advertiser page, lower number is better. This is TrendTrack's data, not
+something this system computes.
+
+**Bucket 2 - `SIMPLE_RECENT_AD_COUNT` ads (default 9), started within the
+last 2 months.** From whatever's left after Bucket 1 (no double-counting),
+this takes the single best-reach ads among those that started running
+within the last 2 months (a rolling window, recalculated every run) — no
+competitor weighting, purely the top performers by impressions/views. If
+there aren't enough eligible recent ads to fill this bucket, it's
+backfilled with the next-best-reach remaining ads (any date) so the sheet
+still fills out fully whenever there's enough inventory overall - a
+warning is logged when that happens.
 
 ## What if a competitor's ads don't show up?
 

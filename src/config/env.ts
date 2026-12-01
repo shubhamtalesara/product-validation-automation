@@ -47,11 +47,14 @@ const envSchema = z.object({
   GOOGLE_SHEET_ID: z.string().optional().default(""),
   GOOGLE_SHEET_TAB: z.string().optional().default("Research"),
   SIMPLE_SHEET_TAB: z.string().optional().default("Competitor Ads"),
-  // Final selection: the SIMPLE_TOTAL_AD_COUNT ads (across ALL configured
-  // competitors combined) that have been running the longest - a flat
-  // global ranking by days running, no reach requirement and no
-  // per-competitor weighting.
-  SIMPLE_TOTAL_AD_COUNT: numberFromString(20),
+  // Final selection is two disjoint buckets across ALL configured
+  // competitors combined (both flat global rankings, no per-competitor
+  // weighting): SIMPLE_RANK_AD_COUNT picked by TrendTrack's own ad rank
+  // (ascending - lower is better), plus SIMPLE_RECENT_AD_COUNT more picked
+  // by reach/views among ads started within the last 2 months (a rolling
+  // window). Total ad count is the sum of the two; default 21+9=30 (70/30).
+  SIMPLE_RANK_AD_COUNT: numberFromString(21),
+  SIMPLE_RECENT_AD_COUNT: numberFromString(9),
   // TrendTrack's Meta and TikTok ad libraries are separate namespaces (see
   // src/trendtrack/types.ts) - fetch both by default; set to "false" to
   // fall back to Meta-only if TikTok data turns out to be unwanted/noisy.

@@ -43,7 +43,8 @@ Fetch active ads (Meta + TikTok) for every resolved page/shop
 Filter: not junk, started running in 2026+  -->  dedupe near-identical creatives
         |
         v
-Rank globally (all competitors combined) by days running, take top N
+Rank globally (all competitors combined): bucket A by TrendTrack's own
+ad rank, bucket B by reach among ads from the last 2 months
         |
         v
 Enrich each selected ad (full detail, media URL, TrendTrack preview link)
@@ -92,28 +93,39 @@ push races between concurrent runs (harmless — just re-push).
 
 ## 4. Current selection rule (read this before changing it)
 
-As of the latest change, selection is intentionally simple:
+Two disjoint buckets, both flat global rankings across every competitor
+combined (no per-competitor weighting):
 
-- **Two hard floors, no exceptions, no fallback:**
+- **Two hard floors, no exceptions, no fallback, apply to every candidate before either bucket:**
   1. Not a junk ad (`isJunkAd` — page-engagement CTAs, or landing page on `facebook.com`/`fb.com`/`google.com`).
   2. Started running in **2026-01-01 or later** (`MIN_CREATED_DATE` in `simpleSync.ts`).
-- **No reach/views requirement at all.** This was removed deliberately — see §6 for why.
-- **Ranking:** every competitor's eligible ads are pooled into one flat list
-  and sorted by `daysRunning` descending (nulls/missing last). The top
-  `SIMPLE_TOTAL_AD_COUNT` (env var, default **20**) are kept — a single
-  global ranking, **no per-competitor weighting or guaranteed minimum**. A
-  competitor with more long-running ads simply earns more slots.
-- List-endpoint fetches use `sortBy: "longestRunning"` (Meta) /
-  `sortBy: "daysRunning"` (TikTok) so TrendTrack itself returns long-running
-  ads first, keeping each page's fetch (`poolSize = max(SIMPLE_TOTAL_AD_COUNT * 3, 50)`)
-  cheap.
+- **Bucket A — `SIMPLE_RANK_AD_COUNT` (default 21), any date.** Sorted by
+  TrendTrack's own ad `rank` ascending (missing rank sorts last; lower
+  number = better, per TrendTrack's own per-advertiser "best ads" ranking
+  — available on both the list summary and detail responses, see
+  `metaRank`/`tiktokRank`).
+- **Bucket B — `SIMPLE_RECENT_AD_COUNT` (default 9), started within the
+  last `RECENT_BUCKET_MONTHS` (2) months — a rolling window computed
+  fresh every run (`recentBucketCutoff()`), not a fixed date.** From
+  whatever's left after Bucket A (no double-counting), sorted by reach
+  descending. If that pool comes up short, backfilled with the
+  next-best-reach remaining ads (any date) so the total still reaches the
+  full count whenever enough inventory exists — a warning is logged when
+  it can't.
+- List-endpoint fetches use `sortBy: "reach"` (Meta) / `sortBy: "views"`
+  (TikTok) — there's no server-side "rank" sort option in TrendTrack's API
+  (`TrendtrackSortBy`/`TiktokLibraryParams.sortBy` don't include one), so
+  Bucket A's rank sort happens locally over whatever reach-sorted page
+  came back within `poolSize = max((SIMPLE_RANK_AD_COUNT + SIMPLE_RECENT_AD_COUNT) * 3, 50)`.
 
-**This has changed shape several times during development** — it started
-as a 30-day-running preference with fallback, became a 5,000-reach floor
-with an 18/12 two-bucket split (high-reach + "created since June 2026"),
-the floor got tuned several times (6,000 → 1,000 → 500 → 6,000 → 2,000),
-the total got raised to 120 (90/30 split), and finally the whole
-reach-based model was scrapped for the current flat days-running ranking.
+**This has changed shape many times during development** — it started as
+a 30-day-running preference with fallback, became a 5,000-reach floor with
+an 18/12 two-bucket split (high-reach + "created since June 2026"), the
+floor got tuned several times (6,000 → 1,000 → 500 → 6,000 → 2,000), the
+total got raised to 120 (90/30 split), the whole reach-based model got
+scrapped for a flat days-running ranking (total 20), and now it's back to
+a two-bucket model with TrendTrack's own rank as the primary criterion
+plus a rolling-2-month recent-high-impression bucket (total 30, 21/9).
 **If you're asked to change this again, read the git log for
 `src/simple/simpleSync.ts` before assuming the current shape is final** —
 it's a frequently-adjusted business dial, not settled architecture.
@@ -180,7 +192,8 @@ TrendTrack's own dashboard.
 
 | Var | Default | Purpose |
 |---|---|---|
-| `SIMPLE_TOTAL_AD_COUNT` | 20 | How many ads to select, globally, by days running |
+| `SIMPLE_RANK_AD_COUNT` | 21 | Bucket A size — ads picked by TrendTrack's own ad rank (ascending) |
+| `SIMPLE_RECENT_AD_COUNT` | 9 | Bucket B size — ads picked by reach among the last 2 months |
 | `SIMPLE_SHEET_TAB` | `Competitor Ads` | Which sheet tab Simple Mode writes to |
 | `SIMPLE_FETCH_TIKTOK` | true | Set `false` to fetch Meta only |
 | `LOG_RAW_TRENDTRACK_RESPONSES` | false | Dumps raw API payloads to the log (also a workflow_dispatch checkbox) |
