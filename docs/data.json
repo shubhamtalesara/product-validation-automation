@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T14:50:03.957Z",
+  "generatedAt": "2026-12-07T17:46:28.640Z",
   "sheetUrl": "https://docs.google.com/spreadsheets/d/17mk_lA0Bdzt4ysmf5zvVlIzLXyfi3bMHvXV2YLcRlPg/edit",
   "competitors": [
     {
@@ -27,7 +27,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/6a22bbeda60f4aad75e25701e03c554dd4429399a33159a03dc21c257f57540a.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/e6bed09982323608d64e7a8003297e9b45e5da4391259a1ab7e64b0e90f65294.jpg",
           "reach": 90465,
-          "daysRunning": 45,
+          "daysRunning": 46,
           "dateCreated": "2026-10-22",
           "rank": 2
         },
@@ -51,7 +51,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/1839a576ae44fd3b34aaa0fb73c7cb94eb9ae4b6713c2488f6f19d631615112c.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/e4153a1a67ab6784255f0645675c0e08cd8a0d1ea5a1d3cca40dcade9761e2ec.jpg",
           "reach": 319175,
-          "daysRunning": 151,
+          "daysRunning": 152,
           "dateCreated": "2026-07-08",
           "rank": 3
         },
@@ -75,7 +75,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/1839a576ae44fd3b34aaa0fb73c7cb94eb9ae4b6713c2488f6f19d631615112c.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/e4153a1a67ab6784255f0645675c0e08cd8a0d1ea5a1d3cca40dcade9761e2ec.jpg",
           "reach": 70087,
-          "daysRunning": 72,
+          "daysRunning": 73,
           "dateCreated": "2026-09-25",
           "rank": 5
         },
@@ -99,7 +99,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/4b59d810485677c0122e271db03e9907437ae110013d7c6b726d31b780a56f3b.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/21bfe182872ac0f07e4e6633cc9558ece3a8672a779ebd135c3851770eb2a063.jpg",
           "reach": 94540,
-          "daysRunning": 74,
+          "daysRunning": 75,
           "dateCreated": "2026-09-23",
           "rank": 9
         },
@@ -123,7 +123,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/f7dd99c472db539d0a4b529f64ef1766ac897bc88a998f096a00cba87f708c43.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/9b0a5660b013de67a72caa024e9b3f4a17cf8f66f9830eacdc544762a93888e5.jpg",
           "reach": 53986,
-          "daysRunning": 68,
+          "daysRunning": 69,
           "dateCreated": "2026-09-29",
           "rank": 13
         },
@@ -147,7 +147,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/image/3dc08a12585bb43dfc20f560a2f1be322ce8ad0317ca167383b704b7866d6bf2.png",
           "thumbnailUrl": "",
           "reach": 17159,
-          "daysRunning": 16,
+          "daysRunning": 17,
           "dateCreated": "2026-11-20",
           "rank": 14
         },
@@ -171,7 +171,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/b76206bfcd4fc0b912d9ebe98ff247ea593d80485ea7e544fac0d9eefd2abfe3.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/f116e735dcd946f06191be6c52845bc48dd13387bf6a76381a877ccd8355c5a0.jpg",
           "reach": 50467,
-          "daysRunning": 82,
+          "daysRunning": 83,
           "dateCreated": "2026-09-15",
           "rank": 15
         },
@@ -195,7 +195,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/image/c0e3ed7308b7112ae4afe14dcd9d09d24ef44db5b03cbcab95f97d956dadb60e.png",
           "thumbnailUrl": "",
           "reach": 14253,
-          "daysRunning": 16,
+          "daysRunning": 17,
           "dateCreated": "2026-11-20",
           "rank": 17
         },
@@ -219,7 +219,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/3511f93476b67871e4e17871d985437a4d6a006b3d130a8e7b10fb14fac5ce65.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/dab3316577c76fff2777948897e988f1f9576a737974cc3b8d904b3aab1aea5b.jpg",
           "reach": 16642,
-          "daysRunning": 68,
+          "daysRunning": 69,
           "dateCreated": "2026-09-29",
           "rank": 19
         },
@@ -243,7 +243,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/d1bc92d217d37d81350054d9c223f068355353040b04dd8c4772c7be485cdedd.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/4ffdb5b9427aea66b3b1190f4bd2e1e0f0efae8f4144aa3b5b1c7f287e55ea66.jpg",
           "reach": 30650,
-          "daysRunning": 107,
+          "daysRunning": 108,
           "dateCreated": "2026-08-21",
           "rank": 20
         },
@@ -267,7 +267,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/4b59d810485677c0122e271db03e9907437ae110013d7c6b726d31b780a56f3b.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/21bfe182872ac0f07e4e6633cc9558ece3a8672a779ebd135c3851770eb2a063.jpg",
           "reach": 214039,
-          "daysRunning": 125,
+          "daysRunning": 126,
           "dateCreated": "2026-08-03",
           "rank": 21
         },
@@ -291,7 +291,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/d1bc92d217d37d81350054d9c223f068355353040b04dd8c4772c7be485cdedd.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/4ffdb5b9427aea66b3b1190f4bd2e1e0f0efae8f4144aa3b5b1c7f287e55ea66.jpg",
           "reach": 49244,
-          "daysRunning": 66,
+          "daysRunning": 67,
           "dateCreated": "2026-10-01",
           "rank": 22
         },
@@ -315,7 +315,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/5bcd559902c6dbb9337b6d4a3562a26654493c085744ffb281f905a782c455ec.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/ca1aac23971cc8f65f132e0c1a3f8c937140ea2b4b9dd25f3b2781c3b2614af5.jpg",
           "reach": 36040,
-          "daysRunning": 107,
+          "daysRunning": 108,
           "dateCreated": "2026-08-21",
           "rank": 23
         },
@@ -339,7 +339,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/33f5a3a6f963b9f31a721bfd94fa67ca8599d07459f496e402c5c5fc83d85288.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/27be6eb5dea9d82c14241d7aca18913a390c50f30a837ef68853ed4b52a51643.jpg",
           "reach": 13851,
-          "daysRunning": 30,
+          "daysRunning": 31,
           "dateCreated": "2026-11-06",
           "rank": 24
         },
@@ -363,7 +363,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/36895569dd7b1f1545f8aab1f5082b5d9fb46583bd0cb2c58b40c50c8d8f12bf.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/fa89d73fd1480b25a694d6bed93502c3dacce45b4f1ff44a11c53d415633fc6c.jpg",
           "reach": 13910,
-          "daysRunning": 30,
+          "daysRunning": 31,
           "dateCreated": "2026-11-06",
           "rank": 25
         },
@@ -387,7 +387,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/b76206bfcd4fc0b912d9ebe98ff247ea593d80485ea7e544fac0d9eefd2abfe3.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/f116e735dcd946f06191be6c52845bc48dd13387bf6a76381a877ccd8355c5a0.jpg",
           "reach": 54690,
-          "daysRunning": 68,
+          "daysRunning": 69,
           "dateCreated": "2026-09-29",
           "rank": 27
         },
@@ -411,7 +411,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/357d811a071b1c133f16046b381a72bbd5c5912974037aa83cc3cda23e11bd85.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/fb85ef8931b6092e9888e4c7a5dadbaeb82352b9e029ceb267cc0a5d52bfeb64.jpg",
           "reach": 34978,
-          "daysRunning": 68,
+          "daysRunning": 69,
           "dateCreated": "2026-09-29",
           "rank": 30
         },
@@ -435,7 +435,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/650d8f7f09ae444f5bee5ef6ecd17ae31ac803e32514995aaed00aa106f9626f.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/16f3def8bfc1e3a1534baa6036f40b3e9542101aa4a70d98a5f9c28387faa64e.jpg",
           "reach": 221797,
-          "daysRunning": 191,
+          "daysRunning": 192,
           "dateCreated": "2026-05-29",
           "rank": 32
         },
@@ -459,7 +459,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/88749b259d9cb1cf7227f082fbe0164380ce0dddf17f180b347c89c914c7bd6f.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/1314ebdf189fe2eb6fec865bfd7a6fe73cdc31034e8bb4d21e869886d0fde46a.jpg",
           "reach": 57507,
-          "daysRunning": 171,
+          "daysRunning": 172,
           "dateCreated": "2026-06-18",
           "rank": 35
         },
@@ -483,7 +483,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/b76206bfcd4fc0b912d9ebe98ff247ea593d80485ea7e544fac0d9eefd2abfe3.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/f116e735dcd946f06191be6c52845bc48dd13387bf6a76381a877ccd8355c5a0.jpg",
           "reach": 8261,
-          "daysRunning": 74,
+          "daysRunning": 75,
           "dateCreated": "2026-09-23",
           "rank": 36
         },
@@ -507,7 +507,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/d34feea769c4b15ef56f3899e288010e3478ff7fc8cd150e7a0f30dbe401f33b.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/d4cd042fae2ca54f359aedb6b1eed8d69f837b8fe0066c01ab214ec3133dc072.jpg",
           "reach": 5572,
-          "daysRunning": 74,
+          "daysRunning": 75,
           "dateCreated": "2026-09-23",
           "rank": 38
         },
@@ -531,7 +531,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/04db519319bc2e1fb2005aabd2a9d0ec75456f223b70c051251aa5fda241bfc3.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/6f55b33532388d7ce6fc2fd3249b5695597fab23c8872ccb843db4b19a0f6d4e.jpg",
           "reach": 151632,
-          "daysRunning": 164,
+          "daysRunning": 165,
           "dateCreated": "2026-06-25",
           "rank": 40
         },
@@ -555,7 +555,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/image/97d8143a7ae75d7268d2ac22a19f74aab9259efeb263ca186d1319ebf1e0af3b.jpg",
           "thumbnailUrl": "",
           "reach": 4268,
-          "daysRunning": 16,
+          "daysRunning": 17,
           "dateCreated": "2026-11-20",
           "rank": 44
         },
@@ -579,7 +579,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/8b6de9ddda028dcc645fe17ed5f9bdc6a81d49c5a4956525daf6edb448c71ea2.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/8d514e95c3672249dca7909245657423c39a39b5ac6c628c16a61262a15fcff3.jpg",
           "reach": 7860,
-          "daysRunning": 30,
+          "daysRunning": 31,
           "dateCreated": "2026-11-06",
           "rank": 51
         },
@@ -603,7 +603,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/image/ed69b5885b4574433bf5ffb5ccf4ff50d29e0fa6b6fed141e43438bdd6f5d24b.jpg",
           "thumbnailUrl": "",
           "reach": 3389,
-          "daysRunning": 16,
+          "daysRunning": 17,
           "dateCreated": "2026-11-20",
           "rank": 52
         },
@@ -627,7 +627,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/d2d87126c0d515b87604378a56337faaa1d6e0e7938a6738ad1fb067fd20ede1.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/1e19d11be2faebdccda49c2654d23c2f436034b729fbb14f60e2fb054a828cf4.jpg",
           "reach": 169105,
-          "daysRunning": 166,
+          "daysRunning": 167,
           "dateCreated": "2026-06-23",
           "rank": 61
         },
@@ -651,7 +651,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/image/bc55562be9fd9b5a7e587476d380aed71dcc21592cee6ebf6a1f3a40e1dee607.png",
           "thumbnailUrl": "",
           "reach": 2675,
-          "daysRunning": 16,
+          "daysRunning": 17,
           "dateCreated": "2026-11-20",
           "rank": 68
         },
@@ -675,7 +675,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/image/2d6fb9a906c1588e42f1eb67a9ab306cf7658c2364b97deea394be130b004504.png",
           "thumbnailUrl": "",
           "reach": 2672,
-          "daysRunning": 16,
+          "daysRunning": 17,
           "dateCreated": "2026-11-20",
           "rank": 99
         },
@@ -699,7 +699,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/82967b18b08d9e3d5b81d257e9581941f34e76a8ddea93fc2cb864d1a0abd018.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/808214eb29cce59ba15c18ec42474a9a8c1b55278dd59737a3de20809d41cc08.jpg",
           "reach": 2917,
-          "daysRunning": 27,
+          "daysRunning": 28,
           "dateCreated": "2026-11-09",
           "rank": 125
         },
@@ -723,7 +723,7 @@
           "mediaUrl": "https://medias.trendtrack.io/facebook/video/2b4081339c97006ab5febe0930242ed85f25769bfdda4263b1f35422d997495b.mp4",
           "thumbnailUrl": "https://medias.trendtrack.io/facebook/thumbnails/07d167830d26cc500147ef56146b2ac3a346a46ee4cf9b048f6e5bd98fe573c9.jpg",
           "reach": 621570,
-          "daysRunning": 179,
+          "daysRunning": 180,
           "dateCreated": "2026-06-10",
           "rank": 135
         }
