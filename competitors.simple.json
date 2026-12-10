@@ -1,15 +1,15 @@
 {
   "myLandingPages": [
     {
-      "url": "https://get.myhematos.com",
+      "url": "https://hematos.com",
       "type": "PDP",
-      "brandName": "My Hematos"
+      "brandName": "Hematos labs"
     }
   ],
   "competitors": [
   {
-    "name": "Ares Ring",
-    "landingPage": "www.ares-ring.com"
+    "name": "Bioroot labs",
+    "landingPage": "https://biorootlabs.com"
   }
 ]
 }
